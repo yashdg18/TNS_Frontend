@@ -1,0 +1,81 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #3020e0, #ff4c4c);
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+}
+
+nav a {
+    color: rgb(164, 155, 184);
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+.hero {
+    margin: 30px 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 25px;
+    background: #333;
+    color: white;
+    border-radius: 8px;
+    margin: 10px;
+    text-decoration: none;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 10px;
+    justify-content: center;
+    margin: 30px auto;
+}
+
+.game-board div {
+    background: rgb(250, 197, 197);
+    color: black;
+    font-size: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.hidden { display: none; }
+
+#winner-message {
+    background: #00c851;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.login-container {
+    max-width: 300px;
+    margin: auto;
+    margin-top: 100px;
+    padding: 20px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 8px;
+}
+
+#chat-box {
+    height: 150px;
+    background: rgb(137, 6, 6);
+    color: black;
+    overflow-y: auto;
+    margin: 10px auto;
+    padding: 10px;
+    width: 80%;
+}

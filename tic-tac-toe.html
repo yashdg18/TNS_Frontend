@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="game">
+    <h1>Tic Tac Toe</h1>
+    <p id="welcome"></p>
+    <div class="board" id="board"></div>
+    <p id="status"></p>
+    <button onclick="changeBG()" class="btn">Change Background Color</button>
+    <button onclick="restartGame()" class="btn">Restart Game</button>
+
+    <script>
+        const boardElement = document.getElementById("board");
+        const statusElement = document.getElementById("status");
+        const welcomeElement = document.getElementById("welcome");
+        let currentPlayer = "X";
+        let board = ["", "", "", "", "", "", "", "", ""];
+        let gameActive = true;
+
+        // Show logged-in user
+        const username = localStorage.getItem("ticUser") || "Guest";
+        welcomeElement.textContent = "Hello, " + username + "!";
+
+        // Create cells
+        for (let i = 0; i < 9; i++) {
+            const cell = document.createElement("div");
+            cell.classList.add("cell");
+            cell.addEventListener("click", () => makeMove(i));
+            boardElement.appendChild(cell);
+        }
+
+        function makeMove(index) {
+            if (!gameActive || board[index] !== "") return;
+            board[index] = currentPlayer;
+            boardElement.children[index].textContent = currentPlayer;
+            if (checkWinner()) {
+                statusElement.textContent = currentPlayer + " Wins!";
+                gameActive = false;
+                return;
+            }
+            if (!board.includes("")) {
+                statusElement.textContent = "It's a Draw!";
+                gameActive = false;
+                return;
+            }
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            statusElement.textContent = "Turn: " + currentPlayer;
+        }
+
+        function checkWinner() {
+            const winPatterns = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                [0, 4, 8], [2, 4, 6]
+            ];
+            return winPatterns.some(pattern =>
+                pattern.every(index => board[index] === currentPlayer)
+            );
+        }
+
+        function changeBG() {
+            document.body.style.backgroundColor =
+                "#" + Math.floor(Math.random() * 16777215).toString(16);
+        }
+
+        function restartGame() {
+            board = ["", "", "", "", "", "", "", "", ""];
+            Array.from(boardElement.children).forEach(cell => cell.textContent = "");
+            currentPlayer = "X";
+            gameActive = true;
+            statusElement.textContent = "Turn: " + currentPlayer;
+        }
+
+        statusElement.textContent = "Turn: " + currentPlayer;
+    </script>
+</body>
+</html>

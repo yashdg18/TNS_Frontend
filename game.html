@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Game - Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .game-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+        .player-info {
+            width: 150px;
+            text-align: center;
+        }
+        .player-info img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin-bottom: 10px;
+        }
+        .board-center {
+            margin: 0 30px;
+        }
+        .player-name {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 5px 0;
+        }
+        .player-timer {
+            background: rgba(0,0,0,0.4);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+        .total-time {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 id="game-title">Tic Tac Toe</h1>
+    </header>
+
+    <!-- 🎨 Board Color Changer -->
+    <div style="text-align:center; margin: 15px;">
+        <label for="boardColor">🎨 Board Color:</label>
+        <input type="color" id="boardColor" value="#72c103">
+    </div>
+
+    <!-- Player profiles + Board in center -->
+    <div class="game-container">
+        
+        <!-- Player 1 -->
+        <div class="player-info">
+            <img src="player1.png" alt="Player 1">
+            <div class="player-name" id="player1-name"></div>
+            <div class="player-timer" id="timer1">⏳ 10s</div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="board-center">
+            <div class="game-board" id="board"></div>
+        </div>
+
+        <!-- Player 2 -->
+        <div class="player-info">
+            <img src="player2.png" alt="Player 2">
+            <div class="player-name" id="player2-name"></div>
+            <div class="player-timer" id="timer2">⏳ 10s</div>
+        </div>
+
+    </div>
+
+    <div class="total-time">⏱ Total Time: <span id="total-time">0</span>s</div>
+
+    <div id="winner-message" class="hidden"></div>
+
+    <div class="controls" style="text-align:center; margin-top:20px;">
+        <button onclick="saveGame()">💾 Save Game</button>
+        <button onclick="resetGame()">🔄 Start</button>
+    </div>
+    <!-- Game Board Section -->
+<div>
+    <div id="board"></div>
+    <div id="score">Player 1 (X): 0 | Player 2 (O): 0</div>
+    <div id="winner-message"></div>
+    <div style="margin-top: 15px;">
+        <a href="index.html" 
+           style="display:inline-block; padding:8px 15px; background:#222; color:white; border-radius:5px; text-decoration:none;">
+           🏠 Go Home
+        </a>
+    </div>
+</div>
+
+
+    <script src="game.js"></script>
+    <script>
+        // Load settings from storage
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedColor = localStorage.getItem("boardColor") || "#72c103";
+            document.getElementById("boardColor").value = savedColor;
+            document.querySelectorAll(".game-board div").forEach(cell => cell.style.backgroundColor = savedColor);
+
+            document.getElementById("player1-name").textContent = localStorage.getItem("player1") || "Player 1";
+            document.getElementById("player2-name").textContent = localStorage.getItem("player2") || "Player 2";
+        });
+
+        // Change board color live
+        document.getElementById("boardColor").addEventListener("input", function() {
+            const color = this.value;
+            localStorage.setItem("boardColor", color);
+            document.querySelectorAll(".game-board div").forEach(cell => cell.style.backgroundColor = color);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+    <header>
+        <h1>Welcome to Tic Tac Toe</h1>
+        <button onclick="changeBackground()">Change Background</button>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <section class="game-container">
+        <div class="player-info">
+            <span id="player1Name"></span> (Wins: <span id="player1Wins">0</span>)
+            vs 
+            <span id="player2Name"></span> (Wins: <span id="player2Wins">0</span>)
+        </div>
+        <div class="board" id="board"></div>
+        <p id="winnerMessage"></p>
+    </section>
+
+    <section class="about">
+        <h2 style="color:brown;">About This Game</h2>
+        <p>This is a fun Tic Tac Toe game where you can play with a friend or challenge yourself.</p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

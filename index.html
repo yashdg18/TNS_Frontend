@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🎮 Welcome to Ultimate Tic Tac Toe</h1>
+        <nav>
+            <a href="login.html">Login & Play</a>
+            <a href="#about">About</a>
+            <a href="#fun-facts">Tip & Tricks</a>
+            <!-- <a href="#flair">Your Flair</a> --> 
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Choose Your Game Mode</h2>
+            <a class="btn" href="game.html?mode=friend">👫 Play with Friend</a>
+            <a class="btn" href="game.html?mode=computer">🤖 Play with Computer</a>
+        </section>
+
+       
+
+        <section id="scoreboard">
+    <h2 style="color: orangered;">🏆 Player Stats</h2>
+       <div id="player1-stats">Player 1: 0 Wins</div>
+    <div id="player2-stats">Player 2: 0 Wins</div>
+      <div id="draws">Draws: 0</div>
+</section>
+
+<section id="fun-facts">
+    <h2 style="color: rgb(114, 2, 77);">💡 Fun Tip</h2>
+    <p id="fact-text">Start in the center to improve your winning chances!</p>
+</section>
+
+
+        <section id="flair">
+            <h2 style="color: rgb(2, 17, 125);;">🌟 Show Your Skills</h2>
+            <p>Earn points by winning games! Your total wins will be displayed here.</p>
+            <div id="flair-points">Total Wins: 0</div>
+        </section>
+
+
+         <section id="about" style="background-color: rgba(108, 157, 246, 0.228);">
+            <h2 style="color: rgb(5, 252, 58);">About This Game</h2>
+            <p>This is a modern twist on the classic Tic Tac Toe game with animations, timer, chat, and save/load features. Challenge a friend or AI!</p>
+        </section>
+    </main>
+
+    <footer style="background-color: rgba(127, 255, 212, 0.274);">
+        <p >© 2025 Ultimate Tic Tac Toe</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

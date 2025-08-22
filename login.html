@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <h1 class="game-title">🎯 Tic Tac Toe</h1>
+        <h2 class="login-title">Enter Player Names</h2>
+        <input type="text" id="player1" placeholder="👤 Player 1 Name">
+        <input type="text" id="player2" placeholder="🤖 Player 2 Name (or leave blank for Computer)">
+        <button class="btn" onclick="savePlayers()">Start Game</button>
+    </div>
+
+    <script>
+        function savePlayers() {
+            localStorage.setItem("player1", document.getElementById("player1").value || "Player 1");
+            localStorage.setItem("player2", document.getElementById("player2").value || "Computer");
+            window.location.href = "game.html";
+        }
+    </script>
+</body>
+</html>
